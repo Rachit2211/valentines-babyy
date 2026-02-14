@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Ananya ❤️</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(to bottom,#ffe6f0,#ffd6e7);
+    overflow-x:hidden;
+}
+
+.title{
+    font-family:'Dancing Script',cursive;
+}
+
+.section{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:40px 20px;
+    text-align:center;
+}
+
+.fade-in{
+    opacity:0;
+    transform:translateY(30px);
+    transition:1s ease;
+}
+
+.fade-in.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* SLIDESHOW */
+.slideshow{
+    position:relative;
+    width:90%;
+    max-width:900px;
+    height:500px;
+    overflow:hidden;
+    border-radius:25px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.3);
+}
+
+
+.slide{
+    position:absolute;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    opacity:0;
+    transition:opacity 1s ease-in-out;
+}
+
+.slide.active{
+    opacity:1;
+}
+
+/* Buttons */
+.romantic-btn{
+    padding:12px 28px;
+    background:#ff4081;
+    color:white;
+    border-radius:50px;
+    transition:0.4s;
+}
+
+.romantic-btn:hover{
+    transform:scale(1.1);
+    background:#e91e63;
+}
+
+/* Floating hearts */
+.heart{
+    position:fixed;
+    animation:floatUp 3s linear forwards;
+}
+
+@keyframes floatUp{
+    to{
+        transform:translateY(-200px);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="bg-music" loop>
+    <source src="those-eyes.mp3" type="audio/mpeg">
+</audio>
+
+<!-- SECTION 1 -->
+<section class="section">
+    <h1 class="title text-6xl text-pink-600 mb-6 fade-in">
+        For My Ananya ❤️
+    </h1>
+    <p class="text-xl text-pink-800 mb-6 fade-in">
+        Scroll slowly… this is our story.
+    </p>
+
+    <button onclick="startMusic()" class="text-6xl fade-in">
+        ❤️
+    </button>
+    <p class="text-sm text-gray-600 mt-2 fade-in">
+        Tap the heart to start our song 🎵
+    </p>
+</section>
+
+<!-- SECTION 2 - SLIDESHOW -->
+<section class="section bg-white">
+    <h2 class="title text-5xl text-pink-600 mb-8 fade-in">
+        Our Beautiful Memories 📸
+    </h2>
+
+    <div class="slideshow fade-in">
+        <img src="photo1.jpg" class="slide active">
+        <img src="photo2.jpg" class="slide">
+        <img src="photo3.jpg" class="slide">
+    </div>
+</section>
+
+<!-- SECTION 3 - YOUR MESSAGE -->
+<section class="section">
+    <h2 class="title text-5xl text-pink-600 mb-8 fade-in">
+        To My Ananya Krishna ❤️
+    </h2>
+
+    <div class="max-w-3xl text-lg text-gray-800 space-y-6 fade-in">
+        <p>
+        You are the brightest part of my life, not just bright like the sun, but warm like it too. You light up my darkest days, bring energy to my quiet moments, and somehow make everything feel alive just by being there.
+        </p>
+
+        <p>
+        Before you, I was just existing. After you, I started truly living. Every laugh, every random plan, every weird planks at the gym, every bit of our crazy, meaningless but meaningful bullshits they bare very important memories to me. And honestly, I wouldn’t trade a single one of them for anything.
+        </p>
+
+        <p>
+        You’re not just cool and smart and amazing you’re the person who makes my world feel complete. The way you think, the way you smile, the way you understand me. That’s special. That’s you.
+        </p>
+
+        <p>
+        I don’t just love you for the big moments. I love you for the small ones. And if life gives me a choice, I’d choose to do all those random bullshits with you for the rest of my life.
+        </p>
+
+        <p>
+        You are my happiness, my comfort, my light. And I will always, always love you. Your my SSP
+        </p>
+
+        <p class="text-2xl text-pink-600 mt-6">
+        Happy Valentine’s Day, Ananya ❤️
+        </p>
+    </div>
+</section>
+
+<!-- FINAL SECTION -->
+<section class="section">
+    <h2 class="title text-6xl text-red-600 mb-8 fade-in">
+        I Choose You. Always.
+    </h2>
+
+    <button onclick="foreverLove()" class="romantic-btn mt-8 fade-in">
+        Stay With Me Forever?
+    </button>
+</section>
+
+<!-- PROPOSAL SCREEN -->
+<section id="proposal-screen" class="section" style="display:none; background:linear-gradient(to bottom,#ffdde1,#ee9ca7);">
+    <h2 class="title text-6xl text-white mb-8">
+        Will You Be Mine Forever? 💍
+    </h2>
+
+    <div class="flex gap-8 mt-8">
+        <button id="yes-btn" class="px-8 py-4 bg-white text-pink-600 text-xl rounded-full shadow-lg transition hover:scale-110">
+            YES ❤️
+        </button>
+
+        <button id="no-btn" class="px-8 py-4 bg-pink-500 text-white text-xl rounded-full shadow-lg transition">
+            No 😏
+        </button>
+    </div>
+</section>
+
+<script>
+
+/* Fade-in */
+const faders=document.querySelectorAll('.fade-in');
+const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting){
+            entry.target.classList.add('show');
+        }
+    });
+},{threshold:0.2});
+faders.forEach(el=>observer.observe(el));
+
+/* Music */
+function startMusic(){
+    document.getElementById("bg-music").play();
+}
+
+/* Slideshow */
+let slides=document.querySelectorAll(".slide");
+let index=0;
+setInterval(()=>{
+    slides[index].classList.remove("active");
+    index=(index+1)%slides.length;
+    slides[index].classList.add("active");
+},3000);
+
+/* Confetti + Transition */
+function foreverLove(){
+
+    for(let i=0;i<150;i++){
+        const confetti=document.createElement("div");
+        confetti.style.position="fixed";
+        confetti.style.width="8px";
+        confetti.style.height="8px";
+        confetti.style.backgroundColor=`hsl(${Math.random()*360},100%,60%)`;
+        confetti.style.left=Math.random()*100+"vw";
+        confetti.style.top="100vh";
+        confetti.style.transition="3s ease-out";
+        document.body.appendChild(confetti);
+
+        setTimeout(()=>{
+            confetti.style.top="0vh";
+            confetti.style.opacity="0";
+        },10);
+
+        setTimeout(()=>confetti.remove(),3000);
+    }
+
+    setTimeout(()=>{
+        document.querySelectorAll("section").forEach(sec=>{
+            sec.style.display="none";
+        });
+        document.getElementById("proposal-screen").style.display="flex";
+    },1500);
+}
+
+/* NO button runs away */
+const noBtn=document.getElementById("no-btn");
+noBtn.addEventListener("mouseover",function(){
+    const x=Math.random()*(window.innerWidth-100);
+    const y=Math.random()*(window.innerHeight-100);
+    noBtn.style.position="absolute";
+    noBtn.style.left=x+"px";
+    noBtn.style.top=y+"px";
+});
+
+/* YES ending */
+document.getElementById("yes-btn").addEventListener("click",function(){
+    document.body.innerHTML=`
+        <div style="
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            flex-direction:column;
+            background:linear-gradient(to bottom,#ff9a9e,#fad0c4);
+            font-family:'Dancing Script',cursive;
+            text-align:center;
+        ">
+            <h1 style="font-size:60px; color:white;">
+                She Said YES ❤️💍
+            </h1>
+            <p style="font-size:28px; color:white; margin-top:20px;">
+                Your stuck with mee
+            </p>
+        </div>
+    `;
+});
+
+/* Floating hearts */
+document.addEventListener("click",function(e){
+    const heart=document.createElement("div");
+    heart.innerHTML="❤️";
+    heart.className="heart";
+    heart.style.left=e.clientX+"px";
+    heart.style.top=e.clientY+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),3000);
+});
+
+</script>
+
+</body>
+</html>
